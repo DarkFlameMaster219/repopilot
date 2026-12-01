@@ -1,4 +1,6 @@
-# RepoPilot
+# RepoPilot — 智能 GitHub 仓库分析与研发协作 Agent 平台
+
+技术栈：Next.js + TypeScript + ReAct Agent + SSE + PostgreSQL + MCP
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
