@@ -31,22 +31,14 @@ export async function chatOnce(options: {
   const client = options.client ?? createLlmClient(env);
   const model = options.model ?? env?.LLM_MODEL ?? 'gpt-4o-mini';
 
-  // TODO 2: 调用 await client.chat.completions.create({ model, messages: options.messages })
   const response = await client.chat.completions.create({
     model,
     messages: options.messages,
   });
-  // TODO 3: 取出 response.choices[0]?.message?.content
-  //         如果为空（!content），throw new Error('LLM 未返回有效文本内容')
   const content = response.choices[0]?.message?.content;
   if (!content) {
     throw new Error('LLM 未返回有效文本内容');
   }
-  // TODO 4: 构造并返回 ChatReply 对象：
-  //         - content
-  //         - model: response.model || model
-  //         - usage: 如果 response.usage 存在，把 prompt_tokens / completion_tokens / total_tokens
-  //                  转成 promptTokens / completionTokens / totalTokens；否则为 undefined
   return {
     content,
     model: response.model || model,
