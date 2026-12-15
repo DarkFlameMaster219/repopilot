@@ -40,7 +40,7 @@ describe('parseEnv', () => {
       LLM_API_KEY: 'sk-test',
     });
 
-    const githubTokenSchema = getGithubToken();
+    const githubTokenSchema = getGithubToken({});
     expect(env.GITHUB_TOKEN).toEqual(undefined);
 
     expect(githubTokenSchema).toEqual(undefined);
@@ -51,7 +51,7 @@ describe('parseEnv', () => {
       LLM_API_KEY: 'sk-test',
     });
 
-    const githubTokenSchema = getGithubToken();
+    const githubTokenSchema = getGithubToken({ GITHUB_TOKEN: '   ' });
     expect(env.GITHUB_TOKEN).toEqual(undefined);
 
     expect(githubTokenSchema).toEqual(undefined);
@@ -62,7 +62,9 @@ describe('parseEnv', () => {
       LLM_API_KEY: 'sk-test',
       GITHUB_TOKEN: '  ghp_test123  ',
     });
-
+    expect(getGithubToken({ GITHUB_TOKEN: '  ghp_test123  ' })).toBe(
+      'ghp_test123',
+    );
     expect(env.GITHUB_TOKEN).toEqual('ghp_test123');
   });
 });
