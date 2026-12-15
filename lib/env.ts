@@ -1,5 +1,11 @@
 import { z } from 'zod';
 
+const githubTokenSchema = z
+  .string()
+  .trim()
+  .optional()
+  .transform((v) => v || undefined);
+
 const envSchema = z.object({
   LLM_API_KEY: z.string().trim().min(1, 'LLM_API_KEY 不能为空'),
   LLM_BASE_URL: z
@@ -12,6 +18,7 @@ const envSchema = z.object({
     .trim()
     .min(1, 'LLM_MODEL 不能为空')
     .default('gpt-4o-mini'),
+  GITHUB_TOKEN: githubTokenSchema,
 });
 
 export type AppEnv = z.infer<typeof envSchema>;
@@ -27,4 +34,10 @@ export function parseEnv(
     throw new Error(`环境变量校验失败:\n${details}`);
   }
   return result.data;
+}
+
+export function getGithubToken(
+  rawEnv: Record<string, string | undefined> = process.env,
+): string | undefined {
+  return githubTokenSchema.parse(rawEnv.GITHUB_TOKEN);
 }
