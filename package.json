@@ -12,7 +12,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "prepare": "husky",
-    "cli:chat": "tsx --env-file=.env.local scripts/chat-cli.ts"
+    "cli:chat": "tsx --env-file=.env.local scripts/chat-cli.ts",
+    "cli:agent": "tsx --env-file=.env.local scripts/agent-cli.ts"
   },
   "dependencies": {
     "next": "16.4.6",
